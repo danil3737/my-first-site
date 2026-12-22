@@ -1,1107 +1,491 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Афанасов Данил — Портфолио разработчика</title>
-
-  <style>
-    :root {
-      --bg: #ffffff;
-      --bg-soft: #f5f7fb;
-      --card: #ffffff;
-      --text: #171a21;
-      --text-soft: #5b6472;
-      --accent: #4f7cff;
-      --accent-2: #7c5cff;
-      --accent-soft: #e8efff;
-      --border: #e5e9f0;
-      --shadow: 0 10px 34px rgba(0, 0, 0, 0.07);
-      --radius: 18px;
-      --transition: 0.25s ease;
-    }
-
-    body.dark {
-      --bg: #0b0f17;
-      --bg-soft: #111827;
-      --card: #151c28;
-      --text: #f2f5fa;
-      --text-soft: #9aa6b8;
-      --accent: #6b95ff;
-      --accent-2: #9b7cff;
-      --accent-soft: #1b2740;
-      --border: #253043;
-      --shadow: 0 10px 34px rgba(0, 0, 0, 0.45);
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-        "Helvetica Neue", Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      transition: background var(--transition), color var(--transition);
-    }
-
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    .theme-toggle {
-      position: fixed;
-      top: 20px;
-      right: 20px;
-      z-index: 100;
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 20px;
-      cursor: pointer;
-      box-shadow: var(--shadow);
-      transition: transform var(--transition), background var(--transition);
-    }
-
-    .theme-toggle:hover {
-      transform: scale(1.08);
-    }
-
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 90px 0 60px;
-      background: linear-gradient(135deg, var(--bg) 0%, var(--bg-soft) 100%);
-    }
-
-    .hero-top {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      flex-wrap: wrap;
-      margin-bottom: 28px;
-    }
-
-    .avatar {
-      width: 92px;
-      height: 92px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid var(--accent);
-      background: var(--accent-soft);
-      display: grid;
-      place-items: center;
-      font-size: 30px;
-      font-weight: 800;
-      color: var(--accent);
-      overflow: hidden;
-    }
-
-    .hero-badge {
-      display: inline-block;
-      background: var(--accent-soft);
-      color: var(--accent);
-      padding: 6px 14px;
-      border-radius: 100px;
-      font-size: 14px;
-      font-weight: 700;
-      width: fit-content;
-    }
-
-    .hero h1 {
-      font-size: clamp(40px, 7vw, 72px);
-      line-height: 1.05;
-      font-weight: 850;
-      letter-spacing: -1.5px;
-      margin-bottom: 14px;
-    }
-
-    .hero .subtitle {
-      font-size: clamp(18px, 2.5vw, 24px);
-      color: var(--accent);
-      font-weight: 700;
-      margin-bottom: 18px;
-    }
-
-    .hero p {
-      font-size: 18px;
-      color: var(--text-soft);
-      max-width: 720px;
-      margin-bottom: 30px;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 34px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: var(--accent);
-      color: #fff;
-      padding: 13px 26px;
-      border-radius: 100px;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 15px;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: transform var(--transition), box-shadow var(--transition),
-        background var(--transition);
-      box-shadow: 0 6px 20px rgba(79, 124, 255, 0.32);
-    }
-
-    .btn:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 28px rgba(79, 124, 255, 0.48);
-    }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
-      box-shadow: none;
-    }
-
-    .btn-outline:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      box-shadow: none;
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      max-width: 720px;
-    }
-
-    .stat {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: var(--shadow);
-    }
-
-    .stat strong {
-      display: block;
-      font-size: 28px;
-      line-height: 1.1;
-    }
-
-    .stat span {
-      color: var(--text-soft);
-      font-size: 13px;
-    }
-
-    section {
-      padding: 86px 0;
-    }
-
-    section:nth-child(even) {
-      background: var(--bg-soft);
-    }
-
-    .section-title {
-      font-size: clamp(28px, 4vw, 40px);
-      font-weight: 850;
-      margin-bottom: 12px;
-      letter-spacing: -0.8px;
-    }
-
-    .section-subtitle {
-      color: var(--text-soft);
-      font-size: 17px;
-      max-width: 720px;
-      margin-bottom: 38px;
-    }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 28px;
-    }
-
-    .chip {
-      display: inline-flex;
-      align-items: center;
-      padding: 6px 13px;
-      border-radius: 100px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 13px;
-      font-weight: 700;
-      border: 1px solid transparent;
-    }
-
-    .chip.neutral {
-      background: var(--card);
-      color: var(--text-soft);
-      border-color: var(--border);
-    }
-
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 18px;
-    }
-
-    .skill-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-    }
-
-    .skill-card h3 {
-      font-size: 17px;
-      margin-bottom: 10px;
-    }
-
-    .skill-card p {
-      color: var(--text-soft);
-      font-size: 14px;
-    }
-
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 24px;
-    }
-
-    .filter-btn {
-      padding: 8px 14px;
-      border-radius: 100px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-weight: 650;
-      cursor: pointer;
-      transition: all var(--transition);
-    }
-
-    .filter-btn:hover,
-    .filter-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 22px;
-    }
-
-    .project-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: var(--shadow);
-      transition: transform var(--transition), border-color var(--transition);
-    }
-
-    .project-card:hover {
-      transform: translateY(-6px);
-      border-color: var(--accent);
-    }
-
-    .thumb {
-      position: relative;
-      height: 190px;
-      background: linear-gradient(135deg, var(--accent-soft), var(--bg-soft));
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-    }
-
-    .thumb img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .thumb-fallback {
-      font-size: 52px;
-      opacity: 0.9;
-    }
-
-    .project-body {
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      flex: 1;
-    }
-
-    .mission {
-      color: var(--accent);
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .project-body h3 {
-      font-size: 20px;
-      line-height: 1.25;
-    }
-
-    .project-body p {
-      color: var(--text-soft);
-      font-size: 14.5px;
-    }
-
-    .project-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: auto;
-      padding-top: 6px;
-    }
-
-    .project-actions .btn {
-      padding: 9px 15px;
-      font-size: 13px;
-      box-shadow: none;
-    }
-
-    .muted {
-      color: var(--text-soft);
-      font-size: 12.5px;
-    }
-
-    .timeline {
-      display: grid;
-      gap: 14px;
-    }
-
-    .timeline-item {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-    }
-
-    .timeline-item h3 {
-      font-size: 18px;
-      margin-bottom: 6px;
-    }
-
-    .timeline-item p {
-      color: var(--text-soft);
-      font-size: 15px;
-    }
-
-    .goal-list {
-      display: grid;
-      gap: 10px;
-      list-style: none;
-    }
-
-    .goal-list li {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 18px;
-      color: var(--text-soft);
-    }
-
-    .contacts-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 20px;
-    }
-
-    .contact-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 13px 22px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 100px;
-      text-decoration: none;
-      color: var(--text);
-      font-weight: 700;
-      transition: all var(--transition);
-    }
-
-    .contact-link:hover {
-      transform: translateY(-3px);
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    footer {
-      text-align: center;
-      padding: 38px 0;
-      color: var(--text-soft);
-      font-size: 14px;
-      border-top: 1px solid var(--border);
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(26px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Модальное окно */
-    .modal {
-      position: fixed;
-      inset: 0;
-      z-index: 200;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: rgba(0, 0, 0, 0.62);
-      backdrop-filter: blur(5px);
-    }
-
-    .modal.open {
-      display: flex;
-    }
-
-    .modal-content {
-      width: min(720px, 100%);
-      max-height: 88vh;
-      overflow: auto;
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 28px;
-      box-shadow: var(--shadow);
-    }
-
-    .modal-close {
-      float: right;
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: var(--bg-soft);
-      color: var(--text);
-      cursor: pointer;
-      font-size: 20px;
-    }
-
-    .modal h2 {
-      margin: 8px 0 10px;
-      font-size: 26px;
-    }
-
-    .modal h4 {
-      margin-top: 18px;
-      margin-bottom: 4px;
-      color: var(--accent);
-      font-size: 14px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .modal p,
-    .modal li {
-      color: var(--text-soft);
-      font-size: 15px;
-    }
-
-    .modal ul {
-      padding-left: 20px;
-    }
-
-    @media (max-width: 700px) {
-      .stats {
-        grid-template-columns: 1fr;
-      }
-
-      section {
-        padding: 60px 0;
-      }
-
-      .hero {
-        padding: 70px 0 40px;
-      }
-
-      .theme-toggle {
-        top: 12px;
-        right: 12px;
-        width: 44px;
-        height: 44px;
-      }
-
-      .project-body,
-      .modal-content {
-        padding: 20px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dino Run</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 100%; height: 100%;
+    overflow: hidden;
+    background: #e8f0f8;
+    font-family: 'Courier New', monospace;
+  }
+  canvas {
+    display: block;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+</style>
 </head>
-
 <body>
+<canvas id="game"></canvas>
+<script>
+(function() {
+  'use strict';
 
-  <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">
-    🌙
-  </button>
+  const canvas = document.getElementById('game');
+  const ctx = canvas.getContext('2d');
 
-  <header class="hero">
-    <div class="container">
-      <div class="hero-top">
-        <div class="avatar">
-          <img
-            src="assets/avatar.png"
-            alt="Аватар Данила"
-            style="width:100%;height:100%;object-fit:cover;"
-            onerror="this.style.display='none';this.parentElement.textContent='ДА';"
-          />
-        </div>
-        <span class="hero-badge">👋 Привет, я рад тебя видеть</span>
-      </div>
+  // === Размеры ===
+  let W, H, GROUND_Y;
+  const SCALE = 3;              // размер одного «пикселя» спрайта
 
-      <h1>Афанасов Данил</h1>
-      <p class="subtitle">Начинающий AI-разработчик</p>
+  // === Цвета ===
+  const SKY_COLOR     = '#e8f0f8';
+  const GROUND_COLOR  = '#dcdcdc';
+  const DINO_COLOR    = '#4a8c3a';
+  const CACTUS_COLOR  = '#2e6b3a';
+  const BIRD_COLOR    = '#555555';
+  const TEXT_COLOR    = '#333333';
 
-      <p>
-        Мне 18 лет. Я интересуюсь играми, технологиями и искусственным интеллектом.
-        Хочу научиться создавать собственные приложения и автоматизации.
-        В этом портфолио собраны мои практические работы за семестр.
-      </p>
+  // === Спрайты (символ X = закрашенный пиксель) ===
+  const DINO_BODY = [
+    ".............XXXXX..",
+    "............XXXXXXX.",
+    "............XXX.XXXX",
+    "............XXXXXXX.",
+    "............XXXXXX..",
+    "............XXXX....",
+    "............XXXXXX..",
+    "X...........XXXXX...",
+    "XX.........XXXXXX...",
+    "XXX.......XXXXXX....",
+    "XXXX.....XXXXXXX....",
+    ".XXXXXXXXXXXXXX.....",
+    "..XXXXXXXXXXXX......",
+    "...XXXXXXXXXX.......",
+    "....XXXXXXXX........",
+    ".....XXXXXX........."
+  ];
 
-      <div class="hero-actions">
-        <a href="#projects" class="btn">🎬 Мои проекты</a>
-        <a
-          href="https://github.com/danil3737"
-          target="_blank"
-          rel="noopener"
-          class="btn btn-outline"
-        >🐙 GitHub</a>
-      </div>
+  const DINO_DUCK = [
+    "................XXXX",
+    "...............XXXXX",
+    "...............XX.XX",
+    "...............XXXXX",
+    "...............XXXX.",
+    "...............XXX..",
+    "XXXXXXXXXXXXXXXXXXX.",
+    ".XXXXXXXXXXXXXXXXX..",
+    "..XXXXXXXXXXXXXXX...",
+    "...XXXXXXXXXXXXX....",
+    ".....XX.XX..........",
+    ".....XX.XX.........."
+  ];
 
-      <div class="stats">
-        <div class="stat">
-          <strong>5</strong>
-          <span>проектов в портфолио</span>
-        </div>
-        <div class="stat">
-          <strong>10+</strong>
-          <span>технологий и инструментов</span>
-        </div>
-        <div class="stat">
-          <strong>1</strong>
-          <span>семестр обучения и практики</span>
-        </div>
-      </div>
-    </div>
-  </header>
+  const CACTUS = [
+    "..XX....",
+    "..XX....",
+    "..XX..X.",
+    "..XX..X.",
+    "XXXX..X.",
+    "..XXXXX.",
+    "..XX....",
+    "..XX....",
+    "..XX....",
+    "..XX....",
+    "..XX....",
+    "..XX...."
+  ];
 
-  <section id="about">
-    <div class="container reveal">
-      <h2 class="section-title">Обо мне</h2>
-      <p class="section-subtitle">
-        Я только начинаю свой путь в программировании. Мне нравится разбираться
-        в новых технологиях, учиться на практике и делать маленькие, но реальные
-        проекты. Каждый день — новый шаг вперёд.
-      </p>
-      <p class="section-subtitle" style="margin-bottom:0;">
-        За семестр я попробовал веб-разработку, браузерные игры, хранение данных
-        в localStorage, Google Apps Script, Telegram-бота и работу с внешним API.
-      </p>
-    </div>
-  </section>
+  const BIRD_FRAMES = [
+    // крылья вверх
+    [
+      "..XX......XX..",
+      ".XXXX....XXXX.",
+      ".XXXXXXXXXXXX.",
+      "..XXXXXXXXXX..",
+      "...XXXXXXXX...",
+      ".....XXXX....."
+    ],
+    // крылья вниз
+    [
+      "..............",
+      "...XXXXXXXX...",
+      "..XXXXXXXXXX..",
+      ".XXXXXXXXXXXX.",
+      "...XXXXXXXX...",
+      ".....XXXX....."
+    ]
+  ];
 
-  <section id="skills">
-    <div class="container reveal">
-      <h2 class="section-title">Мои навыки</h2>
-      <p class="section-subtitle">
-        Технологии и инструменты, которые я реально использовал в работах.
-      </p>
+  const CLOUD_SPRITE = [
+    "..XXXX..",
+    ".XXXXXX.",
+    "XXXXXXXX"
+  ];
 
-      <div class="chips">
-        <span class="chip">HTML</span>
-        <span class="chip">CSS</span>
-        <span class="chip">JavaScript</span>
-        <span class="chip">Canvas</span>
-        <span class="chip">localStorage</span>
-        <span class="chip">Google Apps Script</span>
-        <span class="chip">Google Sheets</span>
-        <span class="chip">Telegram Bot API</span>
-        <span class="chip">Python</span>
-        <span class="chip">Streamlit</span>
-        <span class="chip">requests</span>
-        <span class="chip">TMDB API</span>
-        <span class="chip">GitHub Pages</span>
-        <span class="chip">AI Coding</span>
-      </div>
+  // === Состояние игры ===
+  let state = 'ready';          // 'ready' | 'playing' | 'gameover'
+  let score = 0;
+  let highScore = Number(localStorage.getItem('dinoHighScore') || 0);
+  let speed = 4;
+  let frame = 0;
+  let scrollX = 0;
 
-      <div class="skills-grid">
-        <div class="skill-card">
-          <h3>🌐 Веб-разработка</h3>
-          <p>HTML, CSS, адаптивная вёрстка, светлая и тёмная тема, JavaScript-события.</p>
-        </div>
-        <div class="skill-card">
-          <h3>🎮 Игры в браузере</h3>
-          <p>Canvas, игровой цикл, спрайты, прыжок, столкновения, счёт и рекорд.</p>
-        </div>
-        <div class="skill-card">
-          <h3>🗂️ Данные и хранение</h3>
-          <p>localStorage, JSON, фильтрация, статистика, восстановление повреждённых данных.</p>
-        </div>
-        <div class="skill-card">
-          <h3>🤖 Автоматизация</h3>
-          <p>Google Apps Script, Google Sheets, Telegram webhook, команды бота, экспорт для AI.</p>
-        </div>
-        <div class="skill-card">
-          <h3>🎬 Внешние API</h3>
-          <p>Python, Streamlit, requests, TMDB API, обработка ошибок 401/429 и сетевых сбоев.</p>
-        </div>
-        <div class="skill-card">
-          <h3>🧠 AI в разработке</h3>
-          <p>Использую AI как помощника: объяснение кода, поиск ошибок, идеи улучшений.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+  const dino = {
+    x: 60,
+    feetY: 0,
+    vy: 0,
+    ducking: false,
+    onGround: true
+  };
 
-  <section id="projects">
-    <div class="container reveal">
-      <h2 class="section-title">Мои проекты</h2>
-      <p class="section-subtitle">
-        Пять работ, которые показывают мой путь: от первого сайта до API-сервиса
-        и Telegram-бота.
-      </p>
+  const GRAVITY = 0.7;
+  const JUMP_FORCE = -13;
 
-      <div class="filters" role="group" aria-label="Фильтр проектов">
-        <button class="filter-btn active" data-filter="all">Все</button>
-        <button class="filter-btn" data-filter="web">Веб</button>
-        <button class="filter-btn" data-filter="game">Игра</button>
-        <button class="filter-btn" data-filter="tracker">Трекер</button>
-        <button class="filter-btn" data-filter="bot">Бот</button>
-        <button class="filter-btn" data-filter="api">API</button>
-      </div>
+  let obstacles = [];
+  let spawnTimer = 80;
+  let clouds = [];
 
-      <div class="projects-grid" id="projectsGrid"></div>
-    </div>
-  </section>
+  const keys = {};
 
-  <section id="journey">
-    <div class="container reveal">
-      <h2 class="section-title">Мой путь</h2>
-      <p class="section-subtitle">
-        Чему я научился за семестр: от первого HTML-сайта до работы с API и Telegram-ботом.
-      </p>
+  // === Ресайз ===
+  function resize() {
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = W;
+    canvas.height = H;
+    GROUND_Y = H - 120;
+    if (dino.onGround || state !== 'playing') {
+      dino.feetY = GROUND_Y;
+    }
+  }
+  window.addEventListener('resize', resize);
+  resize();
 
-      <div class="timeline">
-        <div class="timeline-item">
-          <h3>01. Первый сайт</h3>
-          <p>
-            Научился базовой структуре HTML, CSS-переменным, адаптивности,
-            переключению темы и анимациям при прокрутке.
-          </p>
-        </div>
-        <div class="timeline-item">
-          <h3>02. Браузерная игра</h3>
-          <p>
-            Разобрался с Canvas, игровым циклом, физикой прыжка, препятствиями,
-            столкновениями и сохранением рекорда.
-          </p>
-        </div>
-        <div class="timeline-item">
-          <h3>03. Habit RPG</h3>
-          <p>
-            Понял, как хранить данные в localStorage, считать XP, фильтровать
-            привычки и восстанавливать повреждённые данные.
-          </p>
-        </div>
-        <div class="timeline-item">
-          <h3>04. Smart Tracker</h3>
-          <p>
-            Познакомился с Google Apps Script, Google Sheets, Telegram Bot API,
-            webhook, защитой от повторных update и экспортом данных для AI.
-          </p>
-        </div>
-        <div class="timeline-item">
-          <h3>05. MovieMatch</h3>
-          <p>
-            Научился работать с внешним API, параметрами запроса, случайной
-            выборкой фильмов и обработкой ошибок.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
+  // === Ввод ===
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowUp' || e.key === 'ArrowDown' || e.key === ' ' || e.code === 'Space') {
+      e.preventDefault();
+    }
+    keys[e.key] = true;
+    if (e.key === ' ' || e.code === 'Space') keys[' '] = true;
 
-  <section id="goals">
-    <div class="container reveal">
-      <h2 class="section-title">Мои следующие цели</h2>
-      <p class="section-subtitle">
-        Что хочу освоить дальше, чтобы делать более серьёзные проекты.
-      </p>
+    if (state !== 'playing' && (e.key === 'ArrowUp' || e.key === ' ' || e.code === 'Space')) {
+      startGame();
+    }
+  });
 
-      <ul class="goal-list">
-        <li>🐍 Углубить Python и научиться писать Telegram-ботов с базой данных SQLite.</li>
-        <li>🌐 Сделать ещё несколько веб-приложений и опубликовать их на GitHub Pages.</li>
-        <li>🎬 Продолжить работать с внешними API и добавлять обработку ошибок.</li>
-        <li>🧠 Создать AI-приложение с нейросетью: генерация текста или изображений.</li>
-        <li>📁 Оформить все проекты с README, скриншотами и понятными инструкциями запуска.</li>
-      </ul>
-    </div>
-  </section>
+  document.addEventListener('keyup', function(e) {
+    keys[e.key] = false;
+    if (e.key === ' ' || e.code === 'Space') keys[' '] = false;
+  });
 
-  <section id="contacts">
-    <div class="container reveal">
-      <h2 class="section-title">Мои ссылки</h2>
-      <p class="section-subtitle">
-        Буду рад знакомству и обратной связи.
-      </p>
+  canvas.addEventListener('click', function() {
+    if (state !== 'playing') startGame();
+  });
 
-      <div class="contacts-list">
-        <a href="mailto:danilkafanasov37@gmail.com" class="contact-link">
-          ✉️ danilkafanasov37@gmail.com
-        </a>
-        <a
-          href="https://github.com/danil3737"
-          target="_blank"
-          rel="noopener"
-          class="contact-link"
-        >🐙 GitHub</a>
-        <a
-          href="https://t.me/NeonReina"
-          target="_blank"
-          rel="noopener"
-          class="contact-link"
-        >✈️ Telegram</a>
-      </div>
-    </div>
-  </section>
+  // === Управление игрой ===
+  function startGame() {
+    state = 'playing';
+    score = 0;
+    speed = 4;
+    frame = 0;
+    scrollX = 0;
+    obstacles = [];
+    spawnTimer = 80;
+    dino.feetY = GROUND_Y;
+    dino.vy = 0;
+    dino.ducking = false;
+    dino.onGround = true;
+    initClouds();
+  }
 
-  <footer>
-    <div class="container">
-      © 2025 Данил Афанасов — портфолио начинающего AI-разработчика
-    </div>
-  </footer>
+  function initClouds() {
+    clouds = [];
+    for (let i = 0; i < 5; i++) {
+      clouds.push({
+        x: Math.random() * W,
+        y: 40 + Math.random() * (H * 0.35),
+        speed: 0.3 + Math.random() * 0.5,
+        scale: 4 + Math.floor(Math.random() * 3)
+      });
+    }
+  }
 
-  <!-- Модальное окно -->
-  <div class="modal" id="projectModal" aria-hidden="true">
-    <div class="modal-content" role="dialog" aria-modal="true">
-      <button class="modal-close" id="modalClose" aria-label="Закрыть">×</button>
-      <div id="modalBody"></div>
-    </div>
-  </div>
+  // === Обновление ===
+  function update() {
+    frame++;
 
-  <script>
-    const projects = [
-      {
-        id: 1,
-        mission: "Практическая работа №1",
-        title: "Мой первый сайт",
-        category: "web",
-        categoryLabel: "Веб",
-        emoji: "🌐",
-        image: "assets/project-01-my-site.png",
-        short:
-          "Персональный одностраничный сайт, созданный с нуля на HTML, CSS и JavaScript. Адаптивный, с тёмной и светлой темой.",
-        description:
-          "Первый сайт-визитка. В нём есть главный экран, разделы «Обо мне», карточки направлений, контакты, переключатель темы и анимация появления блоков при прокрутке.",
-        tech: ["HTML", "CSS", "JavaScript", "localStorage", "GitHub Pages"],
-        learned:
-          "Структура HTML, CSS-переменные, адаптивная вёрстка, localStorage для темы, IntersectionObserver для анимаций.",
-        self:
-          "Изменил цвет фона в тёмной теме, заменил карточку «Сайты» на «Игры», добавил контакты.",
-        links: [
-          {
-            label: "Открыть сайт",
-            url: "https://danil3737.github.io/my-first-site/"
-          },
-          {
-            label: "Исходный код",
-            url: "https://github.com/danil3737/my-first-site"
-          }
-        ]
-      },
-      {
-        id: 2,
-        mission: "Практическая работа №2",
-        title: "Dino Run",
-        category: "game",
-        categoryLabel: "Игра",
-        emoji: "🦖",
-        image: "assets/project-02-dino-run.png",
-        short:
-          "Браузерная игра в стиле Dino Run: динозавр бежит, прыгает через кактусы и уворачивается от птиц.",
-        description:
-          "Игра на Canvas с пиксельными спрайтами. Есть прыжок, приседание, препятствия, плавное ускорение, счёт, рекорд в localStorage и экраны старта/проигрыша.",
-        tech: ["HTML", "CSS", "JavaScript", "Canvas", "localStorage"],
-        learned:
-          "Игровой цикл requestAnimationFrame, физика прыжка, прямоугольные хитбоксы, спавн препятствий, спрайтовая отрисовка.",
-        self:
-          "Сделал игру на весь экран, уменьшил скорость игры, изменил дизайн.",
-        links: []
-      },
-      {
-        id: 3,
-        mission: "Практическая работа №3",
-        title: "Habit RPG",
-        category: "tracker",
-        categoryLabel: "Трекер",
-        emoji: "✅",
-        image: "assets/project-03-habit-rpg.png",
-        short:
-          "Игровой трекер привычек: добавляешь привычки, отмечаешь выполнение и получаешь XP.",
-        description:
-          "Приложение хранит привычки и XP в localStorage. Есть фильтр «Все / Активные / Выполненные», статистика выполненных привычек и процента, а также защита от повреждённых данных.",
-        tech: ["HTML", "CSS", "JavaScript", "localStorage", "JSON"],
-        learned:
-          "Работа с массивом объектов, сохранение и загрузка JSON, валидация данных, фильтрация, пересчёт XP.",
-        self:
-          "Добавил сохранение в localStorage, статистику выполненных привычек и фильтр привычек.",
-        links: []
-      },
-      {
-        id: 4,
-        mission: "Практическая работа №4",
-        title: "Smart Tracker",
-        category: "bot",
-        categoryLabel: "Бот",
-        emoji: "🤖",
-        image: "assets/project-04-smart-tracker.png",
-        short:
-          "Трекер привычек на Google Sheets + Telegram-бот: список, добавление, выполнение и экспорт для AI.",
-        description:
-          "Веб-приложение на Google Apps Script и Telegram-бот. Привычки хранятся в Google Sheets, бот умеет /start, /list, /add, /done, /ai. Для веб-версии есть экспорт данных за 7 дней для анализа через AI.",
-        tech: [
-          "Google Apps Script",
-          "Google Sheets",
-          "Telegram Bot API",
-          "Webhook",
-          "CacheService",
-          "LockService"
-        ],
-        learned:
-          "Работа с Google Sheets как с базой, HTML Service, Telegram webhook, команды бота, защита от повторной обработки update, экспорт данных.",
-        self:
-          "Реализовал команды /start, /list, /add, /done, /ai; добавил защиту от повторных Telegram update и экспорт привычек за 7 дней.",
-        links: []
-      },
-      {
-        id: 5,
-        mission: "Практическая работа №5",
-        title: "MovieMatch",
-        category: "api",
-        categoryLabel: "API",
-        emoji: "🎬",
-        image: "assets/project-05-moviematch.png",
-        short:
-          "Сервис рекомендаций фильмов: выбираешь настроение и получаешь фильмы из реального TMDB API.",
-        description:
-          "Streamlit-приложение. Пользователь выбирает настроение, компанию, минимальный рейтинг и год. Приложение запрашивает TMDB API, перемешивает результаты и показывает карточки фильмов с постерами, рейтингом и описанием.",
-        tech: ["Python", "Streamlit", "requests", "TMDB API", "JSON"],
-        learned:
-          "Работа с внешним API, параметры запроса, обработка HTTP-ошибок 401/429, сетевых ошибок, вывод JSON и карточек.",
-        self:
-          "Добавил выбор настроения, фильтр по компании, минимальному рейтингу и году; обработку ошибок 401/429/сети; вывод сырого JSON.",
-        links: []
+    if (state !== 'playing') {
+      updateClouds();
+      return;
+    }
+
+    // Прыжок
+    if ((keys['ArrowUp'] || keys[' ']) && dino.onGround) {
+      dino.vy = JUMP_FORCE;
+      dino.onGround = false;
+    }
+
+    // Приседание (только на земле)
+    dino.ducking = !!keys['ArrowDown'] && dino.onGround;
+
+    // Физика
+    if (!dino.onGround) {
+      dino.vy += GRAVITY;
+      dino.feetY += dino.vy;
+      if (dino.feetY >= GROUND_Y) {
+        dino.feetY = GROUND_Y;
+        dino.vy = 0;
+        dino.onGround = true;
       }
-    ];
-
-    const grid = document.getElementById("projectsGrid");
-
-    function renderProjects(filter = "all") {
-      grid.innerHTML = "";
-
-      const filtered = projects.filter((p) => {
-        return filter === "all" ? true : p.category === filter;
-      });
-
-      filtered.forEach((project) => {
-        const article = document.createElement("article");
-        article.className = "project-card";
-
-        const techHtml = project.tech
-          .map((t) => `<span class="chip neutral">${t}</span>`)
-          .join("");
-
-        const linksHtml = project.links.length
-          ? project.links
-              .map(
-                (link) =>
-                  `<a class="btn" href="${link.url}" target="_blank" rel="noopener">${link.label}</a>`
-              )
-              .join("")
-          : `<span class="muted">Ссылка на код/демо: добавить после публикации</span>`;
-
-        article.innerHTML = `
-          <div class="thumb">
-            <span class="thumb-fallback">${project.emoji}</span>
-            <img
-              src="${project.image}"
-              alt="Скриншот проекта ${project.title}"
-              onerror="this.style.display='none';"
-            />
-          </div>
-          <div class="project-body">
-            <span class="mission">${project.mission}</span>
-            <h3>${project.title}</h3>
-            <p>${project.short}</p>
-            <div class="chips" style="margin-bottom:4px;">${techHtml}</div>
-            <div class="project-actions">
-              <button class="btn btn-detail" data-id="${project.id}">Подробнее</button>
-              ${linksHtml}
-            </div>
-          </div>
-        `;
-
-        grid.appendChild(article);
-      });
-
-      grid.querySelectorAll(".btn-detail").forEach((btn) => {
-        btn.addEventListener("click", () => openModal(Number(btn.dataset.id)));
-      });
+    } else {
+      dino.feetY = GROUND_Y;
     }
 
-    function openModal(id) {
-      const project = projects.find((p) => p.id === id);
-      if (!project) return;
+    // Очки и скорость (плавное ускорение)
+    score++;
+    speed = Math.min(9, 4 + score / 2500);
+    scrollX += speed;
 
-      const techHtml = project.tech
-        .map((t) => `<span class="chip neutral">${t}</span>`)
-        .join("");
-
-      const linksHtml = project.links.length
-        ? project.links
-            .map(
-              (link) =>
-                `<a class="btn" href="${link.url}" target="_blank" rel="noopener">${link.label}</a>`
-            )
-            .join("")
-        : `<p class="muted">Ссылка на код или демо пока не добавлена.</p>`;
-
-      document.getElementById("modalBody").innerHTML = `
-        <span class="mission">${project.mission}</span>
-        <h2>${project.title}</h2>
-        <p>${project.description}</p>
-
-        <h4>Технологии</h4>
-        <div class="chips">${techHtml}</div>
-
-        <h4>Чему я научился</h4>
-        <p>${project.learned}</p>
-
-        <h4>Что сделал самостоятельно</h4>
-        <p>${project.self}</p>
-
-        <h4>Ссылки</h4>
-        <div class="project-actions">${linksHtml}</div>
-      `;
-
-      const modal = document.getElementById("projectModal");
-      modal.classList.add("open");
-      modal.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden";
+    if (Math.floor(score) > highScore) {
+      highScore = Math.floor(score);
+      localStorage.setItem('dinoHighScore', highScore);
     }
 
-    function closeModal() {
-      const modal = document.getElementById("projectModal");
-      modal.classList.remove("open");
-      modal.setAttribute("aria-hidden", "true");
-      document.body.style.overflow = "";
+    // Спавн препятствий
+    spawnTimer--;
+    if (spawnTimer <= 0) {
+      spawnObstacle();
+      spawnTimer = Math.floor(75 + Math.random() * 45);
     }
 
-    document.getElementById("modalClose").addEventListener("click", closeModal);
-
-    document.getElementById("projectModal").addEventListener("click", (event) => {
-      if (event.target.id === "projectModal") {
-        closeModal();
+    // Движение препятствий и столкновения
+    const hitbox = getDinoHitbox();
+    for (let i = obstacles.length - 1; i >= 0; i--) {
+      const o = obstacles[i];
+      o.x -= speed;
+      if (o.x + o.w < -60) {
+        obstacles.splice(i, 1);
+        continue;
       }
-    });
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
-        closeModal();
+      const oh = { x: o.x + 4, y: o.y + 4, w: o.w - 8, h: o.h - 8 };
+      if (rectsOverlap(hitbox, oh)) {
+        state = 'gameover';
       }
-    });
-
-    // Фильтр проектов
-    document.querySelectorAll(".filter-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        renderProjects(btn.dataset.filter);
-      });
-    });
-
-    // Тема
-    const themeToggle = document.getElementById("themeToggle");
-
-    if (localStorage.getItem("portfolio-theme") === "dark") {
-      document.body.classList.add("dark");
-      themeToggle.textContent = "☀️";
     }
 
-    themeToggle.addEventListener("click", () => {
-      document.body.classList.toggle("dark");
+    updateClouds();
+  }
 
-      if (document.body.classList.contains("dark")) {
-        themeToggle.textContent = "☀️";
-        localStorage.setItem("portfolio-theme", "dark");
+  function updateClouds() {
+    for (const c of clouds) {
+      c.x -= c.speed;
+      if (c.x < -200) {
+        c.x = W + Math.random() * 300;
+        c.y = 40 + Math.random() * (H * 0.35);
+      }
+    }
+  }
+
+  function spawnObstacle() {
+    const isBird = Math.random() < 0.3;
+
+    if (isBird) {
+      const w = BIRD_FRAMES[0][0].length * SCALE;
+      const h = BIRD_FRAMES[0].length * SCALE;
+      // Нижний край птицы — на 45px выше земли
+      const y = GROUND_Y - 45 - h;
+      obstacles.push({ type: 'bird', x: W + 20, y: y, w: w, h: h });
+    } else {
+      const w = CACTUS[0].length * SCALE;
+      const h = CACTUS.length * SCALE;
+      const y = GROUND_Y - h;
+      obstacles.push({ type: 'cactus', x: W + 20, y: y, w: w, h: h });
+    }
+  }
+
+  function getDinoHitbox() {
+    if (dino.ducking) {
+      return {
+        x: dino.x + 3 * SCALE,
+        y: dino.feetY - 11 * SCALE,
+        w: 15 * SCALE,
+        h: 11 * SCALE
+      };
+    }
+    return {
+      x: dino.x + 4 * SCALE,
+      y: dino.feetY - 20 * SCALE,
+      w: 14 * SCALE,
+      h: 20 * SCALE
+    };
+  }
+
+  function rectsOverlap(a, b) {
+    return a.x < b.x + b.w && a.x + a.w > b.x &&
+           a.y < b.y + b.h && a.y + a.h > b.y;
+  }
+
+  // === Отрисовка ===
+  function draw() {
+    // Небо
+    ctx.fillStyle = SKY_COLOR;
+    ctx.fillRect(0, 0, W, H);
+
+    // Облака
+    drawClouds();
+
+    // Земля
+    ctx.fillStyle = GROUND_COLOR;
+    ctx.fillRect(0, GROUND_Y, W, H - GROUND_Y);
+
+    ctx.strokeStyle = TEXT_COLOR;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(0, GROUND_Y);
+    ctx.lineTo(W, GROUND_Y);
+    ctx.stroke();
+
+    drawGroundDetails();
+
+    // Препятствия
+    for (const o of obstacles) {
+      if (o.type === 'cactus') {
+        drawSprite(CACTUS, o.x, o.y, SCALE, CACTUS_COLOR);
       } else {
-        themeToggle.textContent = "🌙";
-        localStorage.setItem("portfolio-theme", "light");
+        const bf = Math.floor(frame / 8) % 2;
+        drawSprite(BIRD_FRAMES[bf], o.x, o.y, SCALE, BIRD_COLOR);
       }
-    });
+    }
 
-    // Анимация появления
-    const revealElements = document.querySelectorAll(".reveal");
+    // Динозавр
+    drawDino();
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
+    // UI
+    drawUI();
+  }
 
-    revealElements.forEach((el) => observer.observe(el));
+  function drawClouds() {
+    for (const c of clouds) {
+      drawSprite(CLOUD_SPRITE, c.x, c.y, c.scale, '#ffffff');
+    }
+  }
 
-    renderProjects();
-  </script>
+  function drawGroundDetails() {
+    ctx.fillStyle = '#b5b5b5';
+    const offset = scrollX % 80;
+    for (let x = -80; x < W + 80; x += 80) {
+      ctx.fillRect(x - offset,        GROUND_Y + 20, 10, 4);
+      ctx.fillRect(x - offset + 40,   GROUND_Y + 45, 7, 3);
+      ctx.fillRect(x - offset + 20,   GROUND_Y + 70, 12, 4);
+    }
+  }
+
+  function drawDino() {
+    if (dino.ducking) {
+      drawSprite(DINO_DUCK, dino.x, dino.feetY - 12 * SCALE, SCALE, DINO_COLOR);
+    } else {
+      drawSprite(DINO_BODY, dino.x, dino.feetY - 21 * SCALE, SCALE, DINO_COLOR);
+      drawLegs();
+    }
+  }
+
+  function drawLegs() {
+    ctx.fillStyle = DINO_COLOR;
+    const topY = dino.feetY - 5 * SCALE;
+    const legW = 2 * SCALE;
+    const legX1 = dino.x + 5 * SCALE;
+    const legX2 = dino.x + 8 * SCALE;
+
+    if (!dino.onGround) {
+      // В воздухе — обе ноги вытянуты
+      ctx.fillRect(legX1, topY, legW, 5 * SCALE);
+      ctx.fillRect(legX2, topY, legW, 5 * SCALE);
+      return;
+    }
+
+    const legFrame = Math.floor(frame / 6) % 2;
+    if (legFrame === 0) {
+      ctx.fillRect(legX1, topY, legW, 5 * SCALE);
+      ctx.fillRect(legX2, topY, legW, 5 * SCALE);
+    } else {
+      ctx.fillRect(legX1, topY, legW, 3 * SCALE);
+      ctx.fillRect(legX2, topY, legW, 5 * SCALE);
+    }
+  }
+
+  function drawSprite(pixels, x, y, scale, color) {
+    ctx.fillStyle = color;
+    for (let r = 0; r < pixels.length; r++) {
+      const row = pixels[r];
+      for (let c = 0; c < row.length; c++) {
+        if (row[c] === 'X') {
+          ctx.fillRect(x + c * scale, y + r * scale, scale, scale);
+        }
+      }
+    }
+  }
+
+  function drawUI() {
+    // Счёт
+    ctx.fillStyle = TEXT_COLOR;
+    ctx.font = 'bold 22px "Courier New", monospace';
+    ctx.textAlign = 'right';
+    ctx.fillText('SCORE: ' + Math.floor(score), W - 30, 40);
+    ctx.fillText('HI: ' + highScore, W - 30, 70);
+    ctx.textAlign = 'left';
+
+    // Стартовый экран
+    if (state === 'ready') {
+      const bw = Math.min(520, W - 40);
+      const bh = 230;
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.65)';
+      ctx.fillRect(W / 2 - bw / 2, H / 2 - bh / 2, bw, bh);
+
+      ctx.fillStyle = '#fff';
+      ctx.textAlign = 'center';
+      ctx.font = 'bold 42px "Courier New", monospace';
+      ctx.fillText('DINO RUN', W / 2, H / 2 - 50);
+
+      ctx.font = '18px "Courier New", monospace';
+      ctx.fillText('↑ — прыжок', W / 2, H / 2 - 5);
+      ctx.fillText('↓ — пригнуться', W / 2, H / 2 + 25);
+
+      ctx.font = 'bold 20px "Courier New", monospace';
+      ctx.fillStyle = '#ffd700';
+      ctx.fillText('ПРОБЕЛ или клик — начать', W / 2, H / 2 + 70);
+      ctx.textAlign = 'left';
+    }
+
+    // Экран проигрыша
+    if (state === 'gameover') {
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.65)';
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 52px "Courier New", monospace';
+      ctx.fillText('GAME OVER', W / 2, H / 2 - 60);
+
+      ctx.font = '24px "Courier New", monospace';
+      ctx.fillText('Счёт: ' + Math.floor(score), W / 2, H / 2);
+
+      ctx.fillStyle = '#ffd700';
+      ctx.fillText('Рекорд: ' + highScore, W / 2, H / 2 + 40);
+
+      ctx.fillStyle = '#fff';
+      ctx.font = '20px "Courier New", monospace';
+      ctx.fillText('ПРОБЕЛ или клик — играть снова', W / 2, H / 2 + 110);
+      ctx.textAlign = 'left';
+    }
+  }
+
+  // === Главный цикл ===
+  function loop() {
+    update();
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  initClouds();
+  dino.feetY = GROUND_Y;
+  loop();
+})();
+</script>
 </body>
 </html>
